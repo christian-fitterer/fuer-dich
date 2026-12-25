@@ -11,7 +11,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #ffc48a;outline-offse
 const $=i=>document.getElementById(i),info=$('info');let daten;
 if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone)$('tipp').hidden=false;
 // Vollbild geht nur nach einem Tipp, deshalb erst beim Startknopf. Das iPhone kann es nur über den Home-Bildschirm.
-const voll='<script>document.addEventListener("click",e=>{const d=document.documentElement;if(e.target.closest("#los,#neu")&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:"hide"}).catch(()=>{})},true)<\/script>';
+const voll='<script>document.addEventListener("click",e=>{const d=document.documentElement;if(e.target.closest("#los,#neu")&&!document.fullscreenElement&&d.requestFullscreen&&!matchMedia("(display-mode:fullscreen),(display-mode:standalone)").matches)d.requestFullscreen({navigationUI:"hide"}).catch(()=>{})},true)<\/script>';
 function laden(){return daten??=(async()=>{const r=await fetch('daten.bin');if(!r.ok)throw 0;const g=+r.headers.get('content-length')||0,l=r.body.getReader(),t=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;t.push(value);n+=value.length;if(g&&$('k').disabled)info.textContent='Wird geladen … '+Math.min(100,Math.round(n/g*100))+' %'}
 return new Uint8Array(await new Blob(t).arrayBuffer())})().catch(e=>{daten=undefined;throw e})}
 laden().catch(()=>{});
