@@ -1,0 +1,16 @@
+{
+ "name": "Für dich",
+ "short_name": "Für dich",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#14203f",
+ "theme_color": "#14203f",
+ "icons": [
+  {
+   "src": "symbol.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
